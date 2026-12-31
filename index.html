@@ -4,549 +4,298 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tareas la Lechuza</title>
-  <link rel="icon" type="image/x-icon" href="nuevitologo.png">
-
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Apoyo académico para estudiantes universitarios que trabajan o tienen otras responsabilidades." />
+  <link rel="icon" type="image/x-icon" href="nuevitologo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --blue: #3A3EC8;
-      --blue-dark: #2a2e9e;
-      --crimson: #ff0000;
-      --white: #ffffff;
-      --gray-light: #f4f5fb;
-      --gray-mid: #e2e4f0;
-      --text: #1a1a2e;
-      --text-muted: #555570;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --line: #e7e8ee;
+      --text: #16171f;
+      --muted: #5f6272;
+      --accent: #3A3EC8;
+      --accent-ink: #ffffff;
+      --nav-bg: rgba(250,250,250,.78);
+      --radius: 18px;
     }
-
-    .favicon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1016;
+        --surface: #171822;
+        --line: #272838;
+        --text: #f0f0f6;
+        --muted: #a0a3b8;
+        --accent: #8b8fff;
+        --accent-ink: #0f1016;
+        --nav-bg: rgba(15,16,22,.78);
+      }
+    }
 
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-    /* ─── NAVBAR ─── */
+    /* ─── Header ─── */
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--blue);
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      box-shadow: 0 2px 12px rgba(58,62,200,0.3);
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: 64px; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line);
     }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo img { width: 36px; height: 36px; object-fit: contain; }
+    .logo-text { font-weight: 600; font-size: .95rem; line-height: 1.2; }
+    .logo-text small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted); }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-/*logo imagen tamaño*/
-    .logo img, .logo-svg { width: 38px; height: 38px; object-fit: contain; }
-    .logo-text {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--white);
-      line-height: 1.1;
-    }
-
-    .logo-text {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--white);
-      line-height: 1.1;
-    }
-    .logo-text span {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--crimson);
-      letter-spacing: 0.10em;
-    }
-
-    /* Desktop nav links */
-    .nav-links {
-      display: none;
-      gap: 6px;
-    }
+    .nav-links { display: none; gap: 4px; }
     .nav-links a {
-      color: var(--white);
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 20px;
-      transition: background 0.2s;
+      text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s;
     }
-    .nav-links a:hover { background: rgba(255,255,255,0.15); }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); background: var(--line); }
 
-    /* Hamburger */
     .hamburger {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 4px;
+      background: none; border: 0; cursor: pointer; padding: 8px;
+      display: flex; flex-direction: column; gap: 5px; color: var(--text);
     }
-    .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--white);
-      border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s; }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ─── MOBILE SLIDE MENU ─── */
     .mobile-menu {
-      position: fixed;
-      top: 60px; right: -100%;
-      width: 220px;
-      height: calc(100vh - 60px);
-      background: var(--blue-dark);
-      z-index: 99;
-      transition: right 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      padding: 30px 20px;
-      gap: 8px;
+      position: fixed; top: 64px; right: 0; width: min(280px, 80vw); height: calc(100vh - 64px);
+      background: var(--surface); border-left: 1px solid var(--line);
+      transform: translateX(100%); transition: transform .3s ease; visibility: hidden;
+      z-index: 99; display: flex; flex-direction: column; padding: 20px 14px; gap: 2px;
     }
-    .mobile-menu.open { right: 0; }
-    .mobile-menu a {
-      color: var(--white);
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      padding: 12px 16px;
-      border-radius: 10px;
-      transition: background 0.2s;
-    }
-    .mobile-menu a:hover { background: rgba(255,255,255,0.12); }
-    .mobile-menu .menu-footer {
-      margin-top: auto;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.4);
-      text-align: center;
-    }
+    .mobile-menu.open { transform: none; visibility: visible; }
+    .mobile-menu a { text-decoration: none; font-weight: 500; padding: 13px 14px; border-radius: 12px; }
+    .mobile-menu a:hover { background: var(--line); }
+    .menu-footer { margin-top: auto; font-size: .75rem; color: var(--muted); padding: 0 14px; }
+    .menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 98; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .menu-overlay.open { opacity: 1; pointer-events: auto; }
 
-    /* overlay for menu */
-    .menu-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.4);
-      z-index: 98;
-    }
-    .menu-overlay.open { display: block; }
+    /* ─── Layout ─── */
+    main { padding-top: 64px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-    /* ─── MAIN ─── */
-    main { padding-top: 60px; }
-
-    /* ─── MOBILE HERO ─── */
-    .mobile-hero {
-      display: block;
-    }
-
-    .hero-image-wrap {
-      width: 100%;
-      height: 220px;
-      background: var(--gray-mid);
-      overflow: hidden;
-      position: relative;
-    }
-    .hero-image-wrap img,
-    .hero-image-placeholder {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-    .hero-image-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--gray-mid) 0%, #c8cbe8 100%);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hero-content {
-      padding: 24px 20px 20px;
-    }
-    .hero-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--blue);
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-    .hero-title em {
-      color: var(--crimson);
-      font-style: normal;
-    }
-
-    /* Ad box */
-    .ad-box {
-      background: var(--gray-light);
-      border: 1.5px dashed var(--gray-mid);
-      border-radius: 8px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 20px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-text {
-      font-size: 0.92rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-    }
-
-    /* ─── DESKTOP HERO ─── */
-    .desktop-hero {
-      display: none;
-      min-height: calc(100vh - 60px);
-      position: relative;
-    }
-
-    /* Scroll overlay reveal section */
-    .reveal-section {
-      position: relative;
-      min-height: 100vh;
-    }
-
-    /* Sticky image layer */
-    .sticky-hero {
-      position: sticky;
-      top: 60px;
-      height: calc(100vh - 60px);
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 0;
-      overflow: hidden;
-    }
-
-    .sticky-hero-left {
-  position: relative;
-  overflow: hidden;
-  max-height: calc(100vh - 60px);
-}
-
-    .sticky-hero-left .hero-image-placeholder {
-      height: 100%;
-      font-size: 1rem;
-    }
-
-    .sticky-hero-right {
-      padding: 40px 24px;
-      background: var(--white);
-      border-left: 1px solid var(--gray-mid);
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .desktop-ad-box {
-      background: var(--gray-light);
-      border: 1.5px dashed var(--gray-mid);
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      min-height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Overlay reveal content */
-    .overlay-content {
-      position: relative;
-      z-index: 10;
-      margin-top: -100vh;
-      padding-top: calc(100vh - 60px);
-      pointer-events: none;
-    }
-
-    .reveal-card {
-      background: var(--white);
-      margin: 0;
-      padding: 80px 60px;
-      pointer-events: all;
-      opacity: 0;
-      transform: translateY(60px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-card .big-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 800;
-      color: var(--blue);
-      line-height: 1.1;
+    /* ─── Hero ─── */
+    .hero { display: grid; gap: 36px; padding: 48px 0 56px; align-items: center; }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 600; letter-spacing: -.035em; line-height: 1.03;
       margin-bottom: 20px;
     }
-    .reveal-card .big-title em {
-      color: var(--crimson);
-      font-style: normal;
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 52ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 500; font-size: .95rem;
+      padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line);
+      transition: transform .15s, background .2s;
     }
-    .reveal-card p {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--text-muted);
-      max-width: 600px;
-    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-ghost:hover { background: var(--line); }
+    .hero-img { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--line); }
+    .hero-img img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; }
 
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--blue);
-      color: var(--white);
-      padding: 32px 24px;
-      text-align: center;
+        .welcome {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+      font: inherit; font-size: .9rem; font-weight: 500; color: var(--muted);
+      background: none; border: 0; cursor: pointer; padding: 6px 0; transition: color .2s;
     }
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+    .welcome:hover { color: var(--text); }
+    .welcome-icon {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--surface); color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    footer .footer-links a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s;
-    }
-    footer .footer-links a:hover { color: var(--white); }
-    footer p {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.45);
-    }
+    .welcome-icon svg { width: 14px; height: 14px; fill: currentColor; }
+    .welcome-icon .i-pause { display: none; }
+    .welcome[aria-pressed="true"] .i-play { display: none; }
+    .welcome[aria-pressed="true"] .i-pause { display: block; }
 
-    /* ─── RESPONSIVE ─── */
+    /* ─── Apoyo ─── */
+    .support { border-top: 1px solid var(--line); padding: 56px 0; display: grid; gap: 28px; }
+    .support h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; max-width: 16ch; }
+    .support ul { list-style: none; border-top: 1px solid var(--line); }
+    .support li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .support li strong { display: block; font-weight: 600; margin-bottom: 4px; }
+    .support li span { color: var(--muted); font-size: .95rem; }
+
+    /* ─── Respaldo ─── */
+    .backup { padding: 8px 0 72px; }
+    .backup-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 32px 24px; display: grid; gap: 20px;
+    }
+    .backup h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+    .backup p { color: var(--muted); max-width: 60ch; }
+
+    /* ─── Footer ─── */
+    footer { border-top: 1px solid var(--line); padding: 32px 20px; text-align: center; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .88rem; }
+    .footer-links a:hover { color: var(--text); }
+    footer p { font-size: .78rem; color: var(--muted); }
+
+    /* ─── Escritorio ─── */
     @media (min-width: 768px) {
-      .hamburger { display: none; }
-      .mobile-hero { display: none; }
-      .desktop-hero { display: block; }
+      .hamburger, .mobile-menu, .menu-overlay { display: none; }
       .nav-links { display: flex; }
+      header { padding: 0 32px; }
+      .wrap { padding: 0 32px; }
+      .hero { grid-template-columns: 1.05fr .95fr; gap: 56px; padding: 96px 0 88px; }
+      .support { grid-template-columns: 1fr 1.3fr; gap: 64px; padding: 80px 0; }
+      .backup-box { padding: 48px; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
     }
 
-    @media (max-width: 767px) {
-      .desktop-hero { display: none; }
-    }
-
-    /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      .reveal-card { transition: none; opacity: 1; transform: none; }
+      * { transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ═══ HEADER ═══ -->
   <header>
-    <a HREF="nuevitologo.png" class="logo">
-      <!-- Lechuza SVG animada -->
-      <img src="nuevitologo.png" alt="Tareas la Lechuza" class="logo-svg" >
-        
-      <div class="logo-text">
-        Tareas la Lechuza
-        <span><strong>El Emperador de la Aprobacion</strong></span>
-      </div>
+    <a href="index.html" class="logo">
+      <img src="nuevitologo.png" alt="" />
+      <div class="logo-text">Tareas la Lechuza<small>El Emperador de la Aprobación</small></div>
     </a>
 
-    <!-- Desktop nav -->
-    <nav class="nav-links">
-      <a href="index.html">Inicio</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
       <a href="calificacion.html">Calificación</a>
     </nav>
 
-    <!-- Mobile hamburger -->
-    <button class="hamburger" id="hamburger" aria-label="Menú">
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <!-- ═══ VERSION TELEFONO ═══ -->
   <div class="menu-overlay" id="menuOverlay"></div>
-  <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">🏠 Inicio</a>
-    <a href="noticias.html">📰 Noticias</a>
-    <a href="contacto.html">📞 Contacto</a>
-    <a href="calificacion.html">⭐ Calificación</a>
-    <p class="menu-footer">Tareas la Lechuza © 2026</p>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="index.html">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="calificacion.html">Calificación</a>
+    <p class="menu-footer">Tareas la Lechuza © 2027</p>
   </nav>
 
-  <!-- ═══ MAIN ═══ -->
   <main>
+    <div class="wrap">
 
-    <!-- ─── MOBILE VIEW ─── -->
-    <section class="mobile-hero">
-      <img src="Noviembre.png" alt="Imagen principal" 
-     style="width:100%; height:100%; object-fit:cover; display:block;" />
-
-      <div class="hero-content">
-                <!-- Google Ad placeholder -->
-        <div class="ad-box">
-          📢 Espacio para Google Ads<br/>
-          <small>Tu anuncio aparecerá aquí</small>
-        </div>
-
-<h1 class="hero-title">Tareas la <em>Lechuza</em></h1>
-
-        <p class="hero-text">
-          Sabemos que la vida universitaria no siempre es solo estudiar. Entre el trabajo, la familia y otras responsabilidades, a veces el tiempo no alcanza. En <strong>Tareas la Lechuza</strong> te damos el apoyo académico que necesitas para seguir adelante sin sacrificar lo que importa.
-        </p>
-        <p><strong>¿Tienes algun Catedratico Corrupto?</strong>
-        <br>
-          Tranquilo, La Lechuza te ayuda a que cumplas con tus tareas, actividades y asi tengas respaldo que las hiciste bien si este se le ocurre colocarte un cero por el simple hecho de sus caprichos personales que no sabemos que el(o "LA") tenga. </p>  
-        
-        <div class="ad-box">
-          📢 Espacio para Google Ads<br/>
-          <small>Tu anuncio aparecerá aquí</small>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── DESKTOP VIEW ─── -->
-    <section class="desktop-hero">
-      <div class="reveal-section">
-
-        <!-- Sticky split layout -->
-        <div class="sticky-hero">
-          <div class="sticky-hero-left">
-            <div class="hero-image-placeholder">
-              <img src="Noviembre.png" alt="Imagen principal" 
-             style="width:100%; height:100%; object-fit:cover; display:block;" />
-              <span style="font-size:1rem;color:#888;margin-top:11px;"></span>
-            </div>
+      <section class="hero">
+        <div>
+          <h1>Tu universidad no tiene que frenar tu vida.</h1>
+          <p class="lead">
+            Sabemos que la vida universitaria no siempre es solo estudiar. Entre el trabajo, la familia y otras responsabilidades, a veces el tiempo no alcanza. En <strong>Tareas la Lechuza</strong> te damos el apoyo académico que necesitas para seguir adelante sin sacrificar lo que importa.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="contacto.html">Contáctanos</a>
+            <a class="btn btn-ghost" href="calificacion.html">Ver calificaciones</a>
           </div>
-          <div class="sticky-hero-right">
-            <div class="desktop-ad-box">
-              📢 Google Ads<br/>
-              <small style="display:block;margin-top:6px;">Espacio publicitario</small>
-            </div>
-            <div class="desktop-ad-box">
-              📢 Google Ads<br/>
-              <small style="display:block;margin-top:6px;">Espacio publicitario</small>
-            </div>
-            <div class="desktop-ad-box">
-              📢 Google Ads<br/>
-              <small style="display:block;margin-top:6px;">Espacio publicitario</small>
-            </div>
-          </div>
+          <button class="welcome" id="welcomeBtn" type="button" aria-pressed="false">
+            <span class="welcome-icon" aria-hidden="true">
+              <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </span>
+            <span id="welcomeLabel">Escuchar bienvenida</span>
+          </button>
+          <audio id="welcomeAudio" src="intro.mp3" preload="none"></audio>
         </div>
-
-        <!-- Overlay content that reveals on scroll -->
-        <div class="overlay-content">
-          <div class="reveal-card" id="revealCard1">
-            <h1 class="big-title">Tareas la <em>Lechuza</em></h1>
-            <p>
-              Sabemos que la vida universitaria no siempre es solo estudiar. 
-              Entre el trabajo, la familia y otras responsabilidades, 
-              a veces el tiempo no alcanza. En 
-              <strong>Tareas la Lechuza</strong> 
-              te damos el apoyo académico que necesitas para seguir 
-              adelante sin sacrificar lo que importa.
-            </p>
-            <br>
-             <p><strong>¿Tienes algun Catedratico Corrupto?</strong>
-        <br>
-          Tranquilo, La Lechuza te ayuda a que cumplas con tus tareas, actividades y asi tengas respaldo que las hiciste bien si este se le ocurre colocarte un cero por el simple hecho de sus caprichos personales que no sabemos que el(o "LA") tenga. </p>  
-        
-          </div>
+        <div class="hero-img">
+          <img src="Portada.png" alt="Tareas la Lechuza" />
         </div>
+      </section>
 
-      </div>
-    </section>
+      <!-- Para Google Ads: agrega aquí un bloque discreto cuando tengas anuncios reales -->
 
+      <section class="support">
+        <h2>Apoyo pensado para quien tiene poco tiempo.</h2>
+        <ul>
+          <li><strong>Tareas y actividades</strong><span>Cumples con tus entregas sin dejar de lado el trabajo o la familia.</span></li>
+          <li><strong>Respaldo de tu trabajo</strong><span>Conservas evidencia de que tus tareas están bien hechas.</span></li>
+          <li><strong>Para universitarios ocupados</strong><span>Un servicio hecho para estudiantes que trabajan o tienen otras prioridades.</span></li>
+        </ul>
+      </section>
+
+      <section class="backup">
+        <div class="backup-box">
+          <h2>¿Sientes que tu trabajo no se valora con justicia?</h2>
+          <p>
+            Tranquilo, La Lechuza te ayuda a cumplir con tus tareas y actividades, y a tener respaldo de que las hiciste bien, por si alguna calificación no refleja tu esfuerzo real.
+          </p>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <!-- ═══ FOOTER ═══ -->
   <footer>
     <div class="footer-links">
-      <a href="inicio.html">Inicio</a>
+      <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
       <a href="calificacion.html">Calificación</a>
     </div>
-    <p>© 2026 Tareas la Lechuza · Apoyo académico universitario</p>
+    <p>© 2027 Tareas la Lechuza · Apoyo académico universitario</p>
   </footer>
 
   <script>
-    // Hamburger toggle
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const menuOverlay = document.getElementById('menuOverlay');
 
     function toggleMenu() {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-      menuOverlay.classList.toggle('open');
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      menuOverlay.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
     }
-
     hamburger.addEventListener('click', toggleMenu);
     menuOverlay.addEventListener('click', toggleMenu);
-
-    // Close menu when a link is clicked
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (mobileMenu.classList.contains('open')) toggleMenu();
-      });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) toggleMenu();
+    }));
+  
+    // Audio de bienvenida (el navegador no permite reproducir con sonido sin que el visitante lo pida)
+    const audio = document.getElementById('welcomeAudio');
+    const welcomeBtn = document.getElementById('welcomeBtn');
+    const welcomeLabel = document.getElementById('welcomeLabel');
+    function setPlaying(on) {
+      welcomeBtn.setAttribute('aria-pressed', on);
+      welcomeLabel.textContent = on ? 'Pausar bienvenida' : 'Escuchar bienvenida';
+    }
+    welcomeBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => setPlaying(true)).catch(() => { welcomeLabel.textContent = 'Audio no disponible'; });
+      } else {
+        audio.pause(); setPlaying(false);
+      }
     });
-
-    // Scroll overlay reveal (desktop)
-    const revealCards = document.querySelectorAll('.reveal-card');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.15 });
-
-    revealCards.forEach(card => observer.observe(card));
+    audio.addEventListener('ended', () => setPlaying(false));
+    audio.addEventListener('error', () => { welcomeLabel.textContent = 'Audio no disponible'; });
   </script>
 </body>
 </html>
