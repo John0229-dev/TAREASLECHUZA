@@ -4,891 +4,253 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noticias · Tareas la Lechuza</title>
-  <link rel="icon" type="image/x-icon" href="nuevitologo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Novedades, promociones y avisos de Tareas la Lechuza." />
+  <link rel="icon" type="image/x-icon" href="nuevitologo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --blue: #3A3EC8;
-      --blue-dark: #2a2e9e;
-      --crimson: #dc2828;
-      --white: #ffffff;
-      --gray-light: #aebcff;
-      --gray-mid: #e2e4f0;
-      --text: #1a1a2e;
-      --text-muted: #555570;
+      --bg: #fafafa; --surface: #ffffff; --line: #e7e8ee;
+      --text: #16171f; --muted: #5f6272;
+      --accent: #3A3EC8; --accent-ink: #ffffff;
+      --nav-bg: rgba(250,250,250,.78);
+      --new-bg: #e6f4ea; --new-fg: #1e6b34;
+      --recent-bg: #e8ecff; --recent-fg: #2f33a8;
+      --old-bg: #efeff4; --old-fg: #6b6e80;
+      --radius: 18px;
     }
-
-.favicon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1016; --surface: #171822; --line: #272838;
+        --text: #f0f0f6; --muted: #a0a3b8;
+        --accent: #8b8fff; --accent-ink: #0f1016;
+        --nav-bg: rgba(15,16,22,.78);
+        --new-bg: #17301f; --new-fg: #7fd69a;
+        --recent-bg: #232555; --recent-fg: #aeb1ff;
+        --old-bg: #20212e; --old-fg: #9a9db2;
+      }
+    }
 
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
-      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-    /* ─── HEADER ─── */
+    /* ─── Header ─── */
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--blue);
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      box-shadow: 0 2px 12px rgba(58,62,200,0.3);
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: 64px; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-    .logo img, .logo-svg { width: 38px; height: 38px; object-fit: contain; }
-    .logo-text {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--white);
-      line-height: 1.1;
-    }
-    .logo-text span {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--crimson);
-      letter-spacing: 0.10em;
-    }
-
-    .nav-links {
-      display: none;
-      gap: 6px;
-    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo img { width: 36px; height: 36px; object-fit: contain; }
+    .logo-text { font-weight: 600; font-size: .95rem; line-height: 1.2; }
+    .logo-text small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted); }
+    .nav-links { display: none; gap: 4px; }
     .nav-links a {
-      color: var(--white);
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 20px;
-      transition: background 0.2s;
+      text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s;
     }
-    .nav-links a:hover { background: rgba(255,255,255,0.15); }
-    .nav-links a.active { background: rgba(255,255,255,0.22); }
-
-    .hamburger {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 24px; height: 2px;
-      background: var(--white);
-      border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); background: var(--line); }
+    .hamburger { background: none; border: 0; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 5px; color: var(--text); }
+    .hamburger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s; }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ─── MOBILE MENU ─── */
     .mobile-menu {
-      position: fixed;
-      top: 60px; right: -100%;
-      width: 220px;
-      height: calc(100vh - 60px);
-      background: var(--blue-dark);
-      z-index: 99;
-      transition: right 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      padding: 30px 20px;
-      gap: 8px;
+      position: fixed; top: 64px; right: 0; width: min(280px, 80vw); height: calc(100vh - 64px);
+      background: var(--surface); border-left: 1px solid var(--line);
+      transform: translateX(100%); transition: transform .3s ease; visibility: hidden;
+      z-index: 99; display: flex; flex-direction: column; padding: 20px 14px; gap: 2px;
     }
-    .mobile-menu.open { right: 0; }
-    .mobile-menu a {
-      color: var(--white);
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      padding: 12px 16px;
-      border-radius: 10px;
-      transition: background 0.2s;
-    }
-    .mobile-menu a:hover, .mobile-menu a.active { background: rgba(255,255,255,0.15); }
-    .menu-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.4);
-      z-index: 98;
-    }
-    .menu-overlay.open { display: block; }
+    .mobile-menu.open { transform: none; visibility: visible; }
+    .mobile-menu a { text-decoration: none; font-weight: 500; padding: 13px 14px; border-radius: 12px; }
+    .mobile-menu a:hover, .mobile-menu a[aria-current="page"] { background: var(--line); }
+    .menu-footer { margin-top: auto; font-size: .75rem; color: var(--muted); padding: 0 14px; }
+    .menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 98; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .menu-overlay.open { opacity: 1; pointer-events: auto; }
 
-    /* ─── MAIN ─── */
-    main { padding-top: 60px; }
+    /* ─── Página ─── */
+    main { padding-top: 64px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .page-head { padding: 44px 0 28px; }
+    .page-head h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+    .page-head p { color: var(--muted); margin-top: 10px; max-width: 50ch; }
 
-    /* ══════════════════════════════
-       MOBILE LAYOUT
-    ══════════════════════════════ */
-    .mobile-view { display: block; }
-    .desktop-view { display: none; }
+    .media { display: grid; gap: 20px; }
+    .media h2, .news h2 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
 
     /* Carrusel */
-    .carousel-wrap {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--gray-mid);
+    .carousel { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--line); }
+    .track { display: flex; transition: transform .45s ease; }
+    .slide { min-width: 100%; aspect-ratio: 16 / 10; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .c-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--nav-bg); color: var(--text); cursor: pointer; font-size: 1.1rem; line-height: 1;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
+    .c-btn:hover { background: var(--surface); }
+    .c-btn.prev { left: 10px; } .c-btn.next { right: 10px; }
+    .dots { display: flex; justify-content: center; gap: 8px; padding-top: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; padding: 0; transition: background .2s, width .2s; }
+    .dot.active { background: var(--accent); width: 22px; border-radius: 999px; }
 
-    .carousel-track {
-      display: flex;
-      transition: transform 0.45s ease;
-    }
+    /* Video */
+    .video-box { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #0f1016; aspect-ratio: 16 / 10; }
+    .video-box video { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .video-box.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #a0a3b8; font-size: .9rem; }
 
-    .carousel-slide {
-      min-width: 100%;
-      height: 220px;
-      background: var(--gray-mid);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      position: relative;
-      overflow: hidden;
+    /* Noticias */
+    .news { padding: 48px 0 72px; }
+    .news-list {
+      display: flex; flex-direction: column-reverse; /* la última noticia que agregues sale arriba */
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      max-height: 560px; overflow-y: auto;
     }
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .item {
+      display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "num title state" ". date date";
+      gap: 2px 14px; align-items: center; padding: 16px 18px; border-top: 1px solid var(--line);
     }
-    .carousel-slide .slide-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-    }
-    .carousel-slide .slide-label {
-      position: absolute;
-      bottom: 10px; left: 12px;
-      background: rgba(58,62,200,0.8);
-      color: white;
-      font-size: 0.72rem;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-family: 'Poppins', sans-serif;
-    }
+    .item:last-child { border-top: 0; }
+    .num { grid-area: num; font-size: .82rem; font-weight: 600; color: var(--accent); min-width: 28px; }
+    .titulo { grid-area: title; font-size: .95rem; font-weight: 500; }
+    .titulo strong { font-weight: 600; }
+    .fecha { grid-area: date; font-size: .8rem; color: var(--muted); }
+    .estado { grid-area: state; font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .estado.nuevo { background: var(--new-bg); color: var(--new-fg); }
+    .estado.reciente { background: var(--recent-bg); color: var(--recent-fg); }
+    .estado.anterior { background: var(--old-bg); color: var(--old-fg); }
 
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(58,62,200,0.75);
-      border: none;
-      color: white;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-      z-index: 5;
-    }
-    .carousel-btn:hover { background: var(--blue); }
-    .carousel-btn.prev { left: 8px; }
-    .carousel-btn.next { right: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 32px 20px; text-align: center; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .88rem; }
+    .footer-links a:hover { color: var(--text); }
+    footer p { font-size: .78rem; color: var(--muted); }
 
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 0 6px;
-      background: var(--white);
-    }
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--gray-mid);
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .dot.active { background: var(--blue); }
-
-    /* Video section */
-    .video-section {
-      padding: 20px;
-      background: var(--gray-light);
-      border-top: 1px solid var(--gray-mid);
-    }
-    .section-label {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      margin-bottom: 12px;
-    }
-    .video-box {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: #1a1a2e;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-      color: rgba(255,255,255,0.5);
-      font-size: 0.85rem;
-    }
-    .video-box .closed-icon {
-      font-size: 2.2rem;
-    }
-    .video-box.has-video {
-      padding: 0;
-      overflow: hidden;
-    }
-    .video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      border-radius: 10px;
-    }
-
-    /* Noticias list */
-    .noticias-section {
-      padding: 24px 20px;
-    }
-    .noticias-section .section-label {
-      margin-bottom: 16px;
-    }
-
-    /* Mobile: noticias como cards */
-    .noticias-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .noticia-card {
-      background: var(--white);
-      border: 1px solid var(--gray-mid);
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      transition: box-shadow 0.2s, border-color 0.2s;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .noticia-card:hover {
-      box-shadow: 0 4px 16px rgba(58,62,200,0.1);
-      border-color: var(--blue);
-    }
-    .noticia-num {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--crimson);
-      min-width: 36px;
-    }
-    .noticia-info h3 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-    .noticia-info p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .noticia-arrow {
-      margin-left: auto;
-      color: var(--blue);
-      font-size: 1rem;
-    }
-
-    /* ══════════════════════════════
-       DESKTOP LAYOUT
-    ══════════════════════════════ */
     @media (min-width: 768px) {
-      .hamburger { display: none; }
-      .mobile-view { display: none; }
-      .desktop-view { display: block; }
+      .hamburger, .mobile-menu, .menu-overlay { display: none; }
       .nav-links { display: flex; }
+      header { padding: 0 32px; }
+      .wrap { padding: 0 32px; }
+      .page-head { padding: 72px 0 40px; }
+      .media { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .item { grid-template-columns: 56px 1fr 150px 96px; grid-template-areas: "num title date state"; padding: 16px 24px; gap: 14px; }
     }
-
-    .desktop-content {
-      padding: 36px 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Top row: carrusel + video lado a lado */
-    .desktop-top {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 32px;
-    }
-
-    .desktop-carousel-wrap {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--gray-mid);
-    }
-    .desktop-carousel-wrap .carousel-slide {
-      height: 280px;
-    }
-
-    .desktop-video-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .desktop-video-wrap .section-label {
-      margin-bottom: 4px;
-    }
-    .desktop-video-box {
-      flex: 1;
-      background: #1a1a2e;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 12px;
-      color: rgba(255,255,255,0.5);
-      font-size: 0.9rem;
-      min-height: 260px;
-    }
-    .desktop-video-box .closed-icon { font-size: 2.5rem; }
-
-    /* Noticias table */
-    .desktop-noticias {
-      background: var(--white);
-      border: 1px solid var(--gray-mid);
-      border-radius: 12px;
-      overflow: hidden;
-      max-height: 400px;      
-  overflow-y: auto;
-  display: block;
-      }
-
-    .desktop-noticias .table-header {
-      background: var(--crimson);
-      color: white;
-      display: grid;
-      grid-template-columns: 60px 1fr 160px 100px;
-      padding: 12px 20px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-    .noticia-row {
-      display: grid;
-      grid-template-columns: 60px 1fr 160px 100px;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--gray-mid);
-      align-items: center;
-      transition: background 0.15s;
-      cursor: pointer;
-    }
-    .noticia-row:last-child { border-bottom: none; }
-    .noticia-row:hover { background: var(--gray-light); }
-    .noticia-row .num {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      color: var(--blue);
-      font-size: 0.9rem;
-    }
-    .noticia-row .titulo {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .noticia-row .fecha {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .noticia-row .estado {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 20px;
-      text-align: center;
-      width: fit-content;
-    }
-    .estado.nuevo { background: #e8f5e9; color: #2e7d32; }
-    .estado.reciente { background: #e3f2fd; color: #1565c0; }
-    .estado.anterior { background: var(--gray-light); color: var(--text-muted); }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--blue);
-      color: var(--white);
-      padding: 32px 24px;
-      text-align: center;
-      margin-top: 40px;
-    }
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    footer .footer-links a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s;
-    }
-    footer .footer-links a:hover { color: var(--white); }
-    footer p { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .carousel-track { transition: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
 
-  <!-- ═══ HEADER ═══ -->
   <header>
-    <a href="nuevitologo.png" class="logo">
-      <img src="nuevitologo.png" alt="Tareas la Lechuza" class="logo-svg" />
-      <div class="logo-text">
-        Tareas la Lechuza
-        <span><strong>El Emperador de la Aprobacion</strong></span>
-      </div>
+    <a href="index.html" class="logo">
+      <img src="nuevitologo.png" alt="" />
+      <div class="logo-text">Tareas la Lechuza<small>El Emperador de la Aprobación</small></div>
     </a>
-
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="noticias.html" class="active">Noticias</a>
+      <a href="noticias.html" aria-current="page">Noticias</a>
       <a href="contacto.html">Contacto</a>
       <a href="calificacion.html">Calificación</a>
     </nav>
-
-    <button class="hamburger" id="hamburger" aria-label="Menú">
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
   <div class="menu-overlay" id="menuOverlay"></div>
-  <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">🏠 Inicio</a>
-    <a href="noticias.html" class="active">📰 Noticias</a>
-    <a href="contacto.html">📞 Contacto</a>
-    <a href="calificacion.html">⭐ Calificación</a>
-    <p style="margin-top:auto;font-size:0.75rem;color:rgba(255,255,255,0.4);text-align:center;">Tareas la Lechuza © 2026</p>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="index.html">Inicio</a>
+    <a href="noticias.html" aria-current="page">Noticias</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="calificacion.html">Calificación</a>
+    <p class="menu-footer">Tareas la Lechuza © 2027</p>
   </nav>
 
-  <!-- ═══ MAIN ═══ -->
   <main>
+    <div class="wrap">
 
-    <!-- ══════════════════════════════
-         MOBILE VIEW
-    ══════════════════════════════ -->
-    <div class="mobile-view">
+      <div class="page-head">
+        <h1>Noticias</h1>
+        <p>Novedades, promociones y avisos de Tareas la Lechuza.</p>
+      </div>
 
-      <!-- Carrusel -->
-<div class="carousel-wrap" id="mobileCarousel">
-  <div class="carousel-track" id="mobileTrack">
-    <div class="carousel-slide">
-      <img src="NOTI1.png" alt="Noticia 1" style="width:100%;height:100%;object-fit:cover;"/>
-    </div>
-    <div class="carousel-slide">
-      <img src="NOTI2.jpg" alt="Noticia 2" style="width:100%;height:100%;object-fit:cover;"/>
-    </div>
-    <div class="carousel-slide">
-      <img src="NOTI3.png" alt="Noticia 3" style="width:100%;height:100%;object-fit:cover;"/>
-    </div>
-        <!-- ANEXAR ESTA ETIQUETA HTML PARA NUEVAS IMAGENES DE NOTICIAS EN ANDROID
-    <div class="carousel-slide">
-      <img src="NOT4.jpg" alt="Noticia (REEMPLAZAR CON NUMERO MISMO SUCESOR)" style="width:100%;height:100%;object-fit:cover;"/>
-    </div> -->
+      <section class="media">
+        <div>
+          <h2>Galería</h2>
+          <div class="carousel" id="carousel">
+            <div class="track" id="track">
+              <!-- PARA AGREGAR UNA IMAGEN: copia un bloque "slide" y cambia el nombre del archivo. Los puntos y el conteo se actualizan solos. -->
+              <div class="slide"><img src="NOTI1.png" alt="Noticia 1" /></div>
+              <div class="slide"><img src="NOTI2.jpg" alt="Noticia 2" /></div>
+              <div class="slide"><img src="not3.png" alt="Noticia 3" /></div>
+              <div class="slide"><img src="NOTI4.png" alt="Noticia 4" /></div>
+            </div>
+            <button class="c-btn prev" id="prev" aria-label="Imagen anterior">‹</button>
+            <button class="c-btn next" id="next" aria-label="Imagen siguiente">›</button>
+          </div>
+          <div class="dots" id="dots"></div>
+        </div>
 
+        <div>
+          <h2>Video</h2>
+          <div class="video-box">
+            <div class="video-box empty"><span>Sección cerrada</span><small>No hay video disponible por ahora</small></div>
+          </div>
+          <!-- SI NO HAY VIDEO: borra el bloque "video-box" de arriba y pega este:
+          <div class="video-box empty"><span>Sección cerrada</span><small>No hay video disponible por ahora</small></div>
+          -->
+          <!--SI HAY VIDEO COLOCAR DENTRO DEL CLASS video-box
+          <video controls preload="metadata"><source src="NOMNRE DEL VIDEO.MP4" type="video/mp4" /></video>
+          -->
+        </div>
+      </section>
+
+     <section class="news">
+  <h2>Todas las noticias</h2>
+  <div class="news-list">
+    <!-- PARA AGREGAR UNA NOTICIA: copia un bloque "item" y pégalo AL FINAL de la lista (aparece de primero en pantalla).
+         En class="estado ..." usa: nuevo, reciente o anterior (y escribe la misma palabra dentro). -->
+    <div class="item"><span class="num">#1</span><span class="titulo"><strong>PRINCESA EMPERATRIZ PROVICIONAL</strong> Saluden a la Princesa Emperatriz Provicional mientras mi numero de whatsapp cambia</span><span class="fecha">30 Diciembre 2026</span><span class="estado anterior">anterior</span></div>
+    <div class="item"><span class="num">#2</span><span class="titulo"><strong>Año nuevo 2027.</strong> Sé bienvenid@ al nuevo año 2027</span><span class="fecha">01 Enero 2027</span><span class="estado reciente">reciente</span></div>
+    <div class="item"><span class="num">#3</span><span class="titulo">Pronto vuelve el Ciclo I 2027, El Emperador recargando sus fuerzas para el apoyo</span><span class="fecha">01 Enero 2027</span><span class="estado reciente">reciente</span></div>
+    <div class="item"><span class="num">#4</span><span class="titulo">Servicio se abre a partir del 25 de Enero de este año</span><span class="fecha">01 Enero 2027</span><span class="estado reciente">reciente</span></div>
   </div>
-  <button class="carousel-btn prev" onclick="moveCarousel('mobile', -1)">‹</button>
-  <button class="carousel-btn next" onclick="moveCarousel('mobile', 1)">›</button>
-</div>
-<div class="carousel-dots" id="mobileDots">
-  <div class="dot active" onclick="goToSlide('mobile', 0)"></div>
-  <div class="dot" onclick="goToSlide('mobile', 1)"></div>
-  <div class="dot" onclick="goToSlide('mobile', 2)"></div>
- 
-  <!--ANEXAR ESTE COGIDO PARA AUMENTAR EL CARUSEL PERO EN ORDEN DE 0 AL SIGUIENTE NUMERO NO DE 1 AL SIGUIENTE OSEA SE RESTA UNO
-    <div class="dot" onclick="goToSlide('mobile', REMPLAZAR NUMERO SUCESOR SEGUN EL ANTERIOR)"></div>-->
-</div>
-      
-      <!-- Video -->
-      <div class="video-section">
-        <div class="video-box has-video">
-  <video controls style="width:100%;height:100%;border-radius:10px;">
-    <source src="video.mp4" type="video/mp4">
-  </video>
-</div>
-      </div>
-    <!-- PEGAR ESTO SI HAY VIDEO QUE MOSTRAR EN ANDROID
-     
-    <div class="video-box has-video">
-  <video src="COLOCAR EL VIDEO AQUI" 
-          allowfullscreen></video>
-</div>
+</section>
 
-SI NO HAY VIDEO QUE MOSTRAR, PEGAR ESTE CODIGO
-
-<div class="video-box">
-          <span class="closed-icon">🔒</span>
-          <span>Sección cerrada</span>
-          <small style="font-size:0.72rem;opacity:0.6;">No hay video disponible por ahora</small>
-        </div>
-
-          Y SI HAY DEBES BORRAR ESO Y COLOCAR EL CODIGO DE ARRIBA Y DESPUES REGRREAR ESE CODIGO
--->
-
-      <!-- Noticias version MOVIL-->
-      <div class="noticias-section">
-        <p class="section-label">📋 Noticias</p>
-        <div class="noticias-list">
-          <a class="noticia-card" >
-            <span class="noticia-num">1</span>
-            <div class="noticia-info">
-              <h3>Noticia 1</h3>
-              <p>Ignaoguracion de la pagina web</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">2</span>
-            <div class="noticia-info">
-              <h3>Noticia 2</h3>
-              <p>servicio academico mas fortificado, pagina web, puedes conocer sobre la lechuza</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">3</span>
-            <div class="noticia-info">
-              <h3>Noticia 3</h3>
-              <p>servicio se abre a partir de agosto</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">4</span>
-            <div class="noticia-info">
-              <h3>Noticia 4</h3>
-              <p>¡FRANCIA valio madres! Quiniela Coronada, se abre la quiniela Coronada, indicaciones en mi perfil de Facebook</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">5</span>
-            <div class="noticia-info">
-              <h3>Noticia 5</h3>
-              <p> Quiniela Coronada, se abre la quiniela Coronada, indicaciones en mi perfil de Facebook</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">6</span>
-            <div class="noticia-info">
-              <h3>Noticia 6</h3>
-              <p> Felices Vacaciones, Tareas lechuza tomara tambien vacaciones antes de arrancar de lleno en lo que queda del ciclo II 26</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">7</span>
-            <div class="noticia-info">
-              <h3>Noticia 7</h3>
-              <p> Agosto al 25% estara viegente desde el 01 al 30 de este mes</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">8</span>
-            <div class="noticia-info">
-              <h3>Noticia 8</h3>
-              <p>Septiembre, mes de las donas, mes de la Independencia Salvadoreña. ACUMULA puntos y reclama tus 2 donas rellenas gratis</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">9</span>
-            <div class="noticia-info">
-              <h3>Noticia 9</h3>
-              <p><stong>¡FELIZ CUMPLEAÑOS. LECHUZA!</stong> El Emperador esta cumpliendo años desde el 11 al 15 de septiembre. Atentos a las promociones, descuentos y mas</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">9</span>
-            <div class="noticia-info">
-              <h3>Noticia 10</h3>
-              <p><stong>Duquesa Melody ha llegado</stong> Green Arabic November ha llegado con ofertas y descuentos color verde del medio oriente.  </p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-          <a class="noticia-card" >
-            <span class="noticia-num">9</span>
-            <div class="noticia-info">
-              <h3>Noticia 11</h3>
-              <p><stong>¿Tienes problemas con algun maestro o maestra? </stong> No tengas miedo, la lechuza te respalda en actividades. un 50% de descuento por si es el caso </p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a>
-        </div>
-      </div>
     </div>
-
-<!--- ANEXAR NUEVAS NOTICIAS EN ANDROID
-
-<a class="noticia-card" >
-            <span class="noticia-num">5</span>
-            <div class="noticia-info">
-              <h3>Noticia 5</h3>
-              <p> Quiniela Coronada, se abre la quiniela Coronada, indicaciones en mi perfil de Facebook</p>
-            </div>
-            <span class="noticia-arrow">›</span>
-          </a> -->
-
-    
-    <!-- /mobile-view -->
-
-
-    <!-- ══════════════════════════════
-         DESKTOP Version
-    ══════════════════════════════ -->
-    <div class="desktop-view">
-      <div class="desktop-content">
-
-        <!-- Top: carrusel + video -->
-        <div class="desktop-top">
-         
-<!-- Carrusel desktop -->
-<div>
-  <p class="section-label">🖼️ Galería de fotos</p>
-  <div class="desktop-carousel-wrap" id="desktopCarousel">
-    <div class="carousel-track" id="desktopTrack">
-      <div class="carousel-slide">
-        <img src="NOTI1.png" alt="Noticia 1" style="width:100%;height:100%;object-fit:cover;"/>
-       
-      </div>
-      <div class="carousel-slide">
-        <img src="NOTI2.jpg" alt="Noticia 2" style="width:100%;height:100%;object-fit:cover;"/>
-        
-      </div>
-      <div class="carousel-slide">
-        <img src="NOTI3.png" alt="Noticia 3" style="width:100%;height:100%;object-fit:cover;"/>
-        
-      </div>
-     
-      
-
-      <!-- ANEXAR ESTA ETIQUETA HTML PARA NUEVAS IMAGENES DE NOTICIAS EN DESKTOP
-    <div class="carousel-slide">
-        <img src="NOT3.jpg" alt="Noticia (REEMPLAZAR POR NUMERO SUCESOR)" style="width:100%;height:100%;object-fit:cover;"/>
-        
-      </div> 
-      
-      Y EDITAR EL SCRIPT PARA QUE SE VA LA NUEVA IMAGEN. BUSCA EL CODIGO DE JAVASCRIPT DEL CARRUSEL Y EDITALO-->
-    </div>
-    <button class="carousel-btn prev" onclick="moveCarousel('desktop', -1)">‹</button>
-    <button class="carousel-btn next" onclick="moveCarousel('desktop', 1)">›</button>
-  </div>
-  <div class="carousel-dots" id="desktopDots">
-    <div class="dot active" onclick="goToSlide('desktop', 0)"></div>
-    <div class="dot" onclick="goToSlide('desktop', 1)"></div>
-    <div class="dot" onclick="goToSlide('desktop', 2)"></div>
-  
-    <!--ANEXAR ESTE COGIDO PARA AUMENTAR EL CARUSEL PERO EN ORDEN DE 0 AL SIGUIENTE NUMERO NO DE 1 AL SIGUIENTE OSEA SE RESTA UNO
-    <div class="dot" onclick="goToSlide('desktop', REMPLAZAR NUMERO SUCESOR SEGUN EL ANTERIOR)"></div>-->
-  </div>
-</div>
-
-          <!-- Video desktop -->
-            <div class="desktop-video-box has-video">
-
-  <div class="desktop-video-box has-video">
-  <video controls style="width:100%;height:100%;border-radius:12px;">
-    <source src="video.mp4" type="video/mp4">
-  </video>
-</div>
-</div>
-
-        </div><!-- /desktop-top -->
-        
-<!-- PEGAR ESTO SI HAY VIDEO QUE MOSTRAR EN DESKTOP
-     
-    <div class="desktop-video-box has-video">
-  <video src="PEGAR EL VIDEO AQUI" allowfullscreen></video>
-</div>
-
-SI NO HAY VIDEO QUE MOSTRAR, PEGAR ESTE CODIGO
-
-              <span class="closed-icon">🔒</span>
-              <span>Sección cerrada</span>
-              <small style="font-size:0.78rem;opacity:0.6;">No hay video disponible por ahora</small>
-            </div>
-
-          Y SI HAY DEBES BORRAR ESO Y COLOCAR EL CODIGO DE ARRIBA Y DESPUES REGRREAR ESE CODIGO
--->
-
-
-        <!-- Tabla de noticias LEER ABAJO DE LA TABLA -->
-        <p class="section-label">📋 Noticias</p>
-        <div class="desktop-noticias">
-          <div class="table-header">
-            <span>#</span>
-            <span>Título</span>
-            <span>Fecha</span>
-            <span>Estado</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#1</span>
-            <span class="titulo">Ignaoguracion de la pagina web</span>
-            <span class="fecha">15 julio 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#2</span>
-            <span class="titulo">Servicio academico fortificado, pagina web, pueden conocer sobre la lechuza</span>
-            <span class="fecha">15 julio 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#3</span>
-            <span class="titulo">Servicio se abre a partir de agosto</span>
-            <span class="fecha">15 julio 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#4</span>
-            <span class="titulo">¡FRANCIA no gano nada!</span>
-            <span class="fecha">15 julio 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#5</span>
-            <span class="titulo">Quiniela Coronada, se abre la quiniela Coronada, indicaciones en mi perfil de Facebook</span>
-            <span class="fecha">17 Julio 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#6</span>
-            <span class="titulo">¡¡¡Vacacionmes Agostinas!!! descansen, les desa Tareas La Lechuza</span>
-            <span class="fecha">01 Agosto 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#7</span>
-            <span class="titulo">Agosto al 25% estara vigente en todas tus actividades desde el 01 al 30 de este mes</span>
-            <span class="fecha">01 Agosto 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-         <div class="noticia-row">
-            <span class="num">#8</span>
-            <span class="titulo">Septiembre, mes de las donas, mes de la Independencia Salvadoreña. ACUMULA puntos y reclama tus 2 donas rellenas gratis</span>
-            <span class="fecha">08 septiembre 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-        <div class="noticia-row">
-            <span class="num">#9</span>
-            <span class="titulo"><Strong>¡FELIZ CUMPLEAÑOS, LECHUZA!</Strong>  El Gran Principe/Emperador esta cumpliendo años desde el 11 al 15 de septiembre. Atentos a las promociones, descuentos y mas</span>
-            <span class="fecha">08 septiembre 2026</span>
-            <span class="estado anterior">anterior</span>
-          </div>
-       <div class="noticia-row">
-            <span class="num">#10</span>
-            <span class="titulo"><Strong>¡La Duquesa Melody ha llegado</Strong> GREEN ARABIC NOVEMBER ha llegado, con ofertas y descuentos calientes de color verde valido para todo noviembre </span>
-            <span class="fecha">06 Noviembre 2026</span>
-            <span class="estado reciente">reciente</span>
-          </div>
-          <div class="noticia-row">
-            <span class="num">#11</span>
-            <span class="titulo"><stong>¿Tienes problemas con algun maestro o maestra? </stong> No tengas miedo, la lechuza te respalda en actividades. un 50% de descuento por si es el caso </span>
-            <span class="fecha">06 Noviembre 2026</span>
-            <span class="estado reciente">reciente</span>
-          </div>
-          
-        </div>
-        </div>
-        </div>
-        </div>
-        </div>
-        <!-- /IMPORTANTE
-         EN SPAN CLASS="estado ..." reemplazar por las palabras "nuevo", "reciente" o "anterior" (ESTO PARA MANTENER ACTIVA LA WEB)-->
-
-<!-- ESTE PEDAZO DE CODIGO DEBES COPIARLO PARA GENERAR NUEVAS NOTICIAS EN LA TABLA DE DESKTOP
-         
-<div class="noticia-row">
-            <span class="num">TAL NUMERO</span>
-            <span class="titulo">TAL NOTICIA</span>
-            <span class="fecha">TAL FECHA</span>
-            <span class="estado (REMPLAZAR)">REEMPLAZAR TAMBIEN</span>
-          </div>
-      
-        
-        DESBES COPAR ESE CODIGO PARA GENERAR NUEVAS NOTICIAS-->
-
-      </div>
-    </div><!-- /desktop-view -->
-
   </main>
 
-  <!-- ═══ FOOTER ═══ -->
   <footer>
     <div class="footer-links">
-      <a href="inicio.html">Inicio</a>
+      <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
       <a href="calificacion.html">Calificación</a>
     </div>
-    <p>© 2026 Tareas la Lechuza · Apoyo académico universitario</p>
+    <p>© 2027 Tareas la Lechuza · Apoyo académico universitario</p>
   </footer>
 
   <script>
-    // ─── Hamburger ───
+    // Menú móvil
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const menuOverlay = document.getElementById('menuOverlay');
     function toggleMenu() {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-      menuOverlay.classList.toggle('open');
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      menuOverlay.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
     }
     hamburger.addEventListener('click', toggleMenu);
     menuOverlay.addEventListener('click', toggleMenu);
@@ -896,35 +258,34 @@ SI NO HAY VIDEO QUE MOSTRAR, PEGAR ESTE CODIGO
       if (mobileMenu.classList.contains('open')) toggleMenu();
     }));
 
-    // ─── Carrusel ───
-    const carousels = {
-      mobile: { current: 0, total: 3 },
-      desktop: { current: 0, total: 3 }
-      //EDITAR EL NUMERO TOTAL DE IMAGENES DEL CARRUSEL, SI HAY 5 IMAGENES, CAMBIAR EL NUMERO 4 POR EL 5 Y ASI
-    };
+    // Carrusel: cuenta las imágenes y crea los puntos automáticamente
+    const track = document.getElementById('track');
+    const dotsBox = document.getElementById('dots');
+    const total = track.children.length;
+    let current = 0, timer;
 
-    function moveCarousel(id, dir) {
-      const c = carousels[id];
-      c.current = (c.current + dir + c.total) % c.total;
-      updateCarousel(id);
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Ir a la imagen ' + (i + 1));
+      d.addEventListener('click', () => { go(i); restart(); });
+      dotsBox.appendChild(d);
     }
-
-    function goToSlide(id, index) {
-      carousels[id].current = index;
-      updateCarousel(id);
+    function go(i) {
+      current = (i + total) % total;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      dotsBox.querySelectorAll('.dot').forEach((d, n) => d.classList.toggle('active', n === current));
     }
-
-    function updateCarousel(id) {
-      const c = carousels[id];
-      const track = document.getElementById(id + 'Track');
-      const dots = document.getElementById(id + 'Dots').querySelectorAll('.dot');
-      track.style.transform = `translateX(-${c.current * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === c.current));
+    function restart() {
+      clearInterval(timer);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(current + 1), 5000);
     }
-
-    // Auto-play
-    setInterval(() => moveCarousel('mobile', 1), 4000);
-    setInterval(() => moveCarousel('desktop', 1), 4000);
+    document.getElementById('prev').addEventListener('click', () => { go(current - 1); restart(); });
+    document.getElementById('next').addEventListener('click', () => { go(current + 1); restart(); });
+    const car = document.getElementById('carousel');
+    car.addEventListener('mouseenter', () => clearInterval(timer));
+    car.addEventListener('mouseleave', restart);
+    restart();
   </script>
 </body>
 </html>
