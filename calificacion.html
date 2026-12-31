@@ -4,580 +4,290 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calificación · Tareas la Lechuza</title>
-  <link rel="icon" type="image/x-icon" href="nuevitologo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Referencias de clientes y calificación del servicio de Tareas la Lechuza." />
+  <link rel="icon" type="image/x-icon" href="nuevitologo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --blue: #3A3EC8;
-      --blue-dark: #2a2e9e;
-      --gold: #ffbf00;
-      --red: #ff0400;
-      --crimson: #e53935;
-      --star-off: #dde0f0;
-      --white: #ffffff;
-      --gray-light: #f4f5fb;
-      --gray-mid: #e2e4f0;
-      --text: #1a1a2e;
-      --text-muted: #555570;
+      --bg: #fafafa; --surface: #ffffff; --line: #e7e8ee;
+      --text: #16171f; --muted: #5f6272;
+      --accent: #3A3EC8; --accent-ink: #ffffff;
+      --nav-bg: rgba(250,250,250,.78);
+      --star-off: #d6d8e4; --gold: #f2a900; --good: #2e7d32; --mid: #f2a900;
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1016; --surface: #171822; --line: #272838;
+        --text: #f0f0f6; --muted: #a0a3b8;
+        --accent: #8b8fff; --accent-ink: #0f1016;
+        --nav-bg: rgba(15,16,22,.78);
+        --star-off: #3a3c52; --gold: #ffc233; --good: #5cc477; --mid: #ffc233;
+      }
     }
 
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
-      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-    /* ─── HEADER ─── */
+    /* ─── Header ─── */
     header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: var(--blue); height: 60px;
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: 64px; padding: 0 20px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 20px;
-      box-shadow: 0 2px 12px rgba(58,62,200,0.3);
+      background: var(--nav-bg);
+      backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .logo img { width: 38px; height: 38px; object-fit: contain; }
-    .logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--white); line-height: 1.1; }
-    .logo-text span {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--crimson);
-      letter-spacing: 0.10em;
-    }
-    .nav-links { display: none; gap: 6px; }
+    .logo img { width: 36px; height: 36px; object-fit: contain; }
+    .logo-text { font-weight: 600; font-size: .95rem; line-height: 1.2; }
+    .logo-text small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted); }
+    .nav-links { display: none; gap: 4px; }
     .nav-links a {
-      color: var(--white); text-decoration: none;
-      font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 500;
-      padding: 6px 14px; border-radius: 20px; transition: background 0.2s;
+      text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s;
     }
-    .nav-links a:hover { background: rgba(255,255,255,0.15); }
-    .nav-links a.active { background: rgba(255,255,255,0.22); }
-    .hamburger {
-      background: none; border: none; cursor: pointer;
-      display: flex; flex-direction: column; gap: 5px; padding: 4px;
-    }
-    .hamburger span {
-      display: block; width: 24px; height: 2px;
-      background: var(--white); border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); background: var(--line); }
+    .hamburger { background: none; border: 0; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 5px; color: var(--text); }
+    .hamburger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s; }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ─── MOBILE MENU ─── */
     .mobile-menu {
-      position: fixed; top: 60px; right: -100%;
-      width: 220px; height: calc(100vh - 60px);
-      background: var(--blue-dark); z-index: 99;
-      transition: right 0.3s ease;
-      display: flex; flex-direction: column; padding: 30px 20px; gap: 8px;
+      position: fixed; top: 64px; right: 0; width: min(280px, 80vw); height: calc(100vh - 64px);
+      background: var(--surface); border-left: 1px solid var(--line);
+      transform: translateX(100%); transition: transform .3s ease; visibility: hidden;
+      z-index: 99; display: flex; flex-direction: column; padding: 20px 14px; gap: 2px;
     }
-    .mobile-menu.open { right: 0; }
-    .mobile-menu a {
-      color: var(--white); text-decoration: none;
-      font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 500;
-      padding: 12px 16px; border-radius: 10px; transition: background 0.2s;
-    }
-    .mobile-menu a:hover, .mobile-menu a.active { background: rgba(255,255,255,0.15); }
-    .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 98; }
-    .menu-overlay.open { display: block; }
+    .mobile-menu.open { transform: none; visibility: visible; }
+    .mobile-menu a { text-decoration: none; font-weight: 500; padding: 13px 14px; border-radius: 12px; }
+    .mobile-menu a:hover, .mobile-menu a[aria-current="page"] { background: var(--line); }
+    .menu-footer { margin-top: auto; font-size: .75rem; color: var(--muted); padding: 0 14px; }
+    .menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 98; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .menu-overlay.open { opacity: 1; pointer-events: auto; }
 
-    /* ─── MAIN ─── */
-    main { padding-top: 60px; }
+    /* ─── Página ─── */
+    main { padding-top: 64px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .page-head { padding: 44px 0 28px; }
+    .page-head h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+    .page-head p { color: var(--muted); margin-top: 10px; max-width: 50ch; }
 
-    /* ══════════════════
-       COMPONENTES COMPARTIDOS
-    ══════════════════ */
-
-    .section-label {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.72rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--blue); margin-bottom: 12px;
-    }
+    .layout { display: grid; gap: 40px; padding-bottom: 72px; }
+    .col { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+    h2 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 
     /* Carrusel */
-    .carousel-wrap { position: relative; overflow: hidden; background: var(--gray-mid); border-radius: 10px; }
-    .carousel-track { display: flex; transition: transform 0.45s ease; }
-    .carousel-slide {
-      min-width: 100%; height: 200px;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--gray-mid), #c8cbe8);
-      font-size: 0.85rem; color: var(--text-muted); position: relative; overflow: hidden;
-    }
-    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .carousel-slide .ph { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .slide-caption {
-      position: absolute; bottom: 10px; left: 12px;
-      background: rgba(58,62,200,0.82); color: white;
-      font-size: 0.7rem; padding: 3px 10px; border-radius: 20px;
-      font-family: 'Poppins', sans-serif;
-    }
-    .carousel-btn {
+    .carousel { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--line); }
+    .track { display: flex; transition: transform .45s ease; }
+    .slide { min-width: 100%; aspect-ratio: 4 / 3; }
+    .slide img { width: 100%; height: 100%; object-fit: contain; display: block; } /* cambia "contain" por "cover" si prefieres llenar el cuadro */
+    .c-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(58,62,200,0.75); border: none; color: white;
-      width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
-      font-size: 1rem; display: flex; align-items: center; justify-content: center;
-      transition: background 0.2s; z-index: 5;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--nav-bg); color: var(--text); cursor: pointer; font-size: 1.1rem; line-height: 1;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
-    .carousel-btn:hover { background: var(--blue); }
-    .carousel-btn.prev { left: 8px; }
-    .carousel-btn.next { right: 8px; }
-    .carousel-dots { display: flex; justify-content: center; gap: 6px; padding: 8px 0 4px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.2s; }
-    .dot.active { background: var(--blue); }
+    .c-btn:hover { background: var(--surface); }
+    .c-btn.prev { left: 10px; } .c-btn.next { right: 10px; }
+    .dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; padding: 0; transition: background .2s, width .2s; }
+    .dot.active { background: var(--accent); width: 22px; border-radius: 999px; }
+    .more { display: inline-block; margin-top: 14px; font-size: .9rem; font-weight: 500; color: var(--accent); }
 
-    /* Estrellas interactivas */
-    .stars-box {
-      background: var(--gray-light);
-      border: 1px solid var(--gray-mid);
-      border-radius: 10px;
-      padding: 18px;
+    /* Estrellas */
+    .stars { display: flex; gap: 4px; margin-bottom: 8px; }
+    .star { background: none; border: 0; cursor: pointer; font-size: 2.2rem; line-height: 1; padding: 2px; color: var(--star-off); transition: color .15s, transform .1s; }
+    .star.lit { color: var(--gold); }
+    .star:hover { transform: scale(1.12); }
+    .hint { font-size: .85rem; color: var(--muted); margin-bottom: 16px; }
+    .btn {
+      font: inherit; font-weight: 500; font-size: .95rem; cursor: pointer;
+      padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent);
+      background: var(--accent); color: var(--accent-ink); transition: transform .15s;
     }
-    .stars-row {
-      display: flex; gap: 6px; margin-bottom: 12px;
-    }
-    .star {
-      font-size: 2rem; cursor: pointer;
-      color: var(--star-off);
-      transition: color 0.15s, transform 0.1s;
-      user-select: none;
-    }
-    .star:hover, .star.lit { color: var(--gold); }
-    .star:hover { transform: scale(1.2); }
-    .stars-cta {
-      font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;
-    }
-    .btn-calificar {
-      background: var(--red); color: white;
-      border: none; border-radius: 8px;
-      padding: 9px 20px;
-      font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: background 0.2s;
-    }
-    .btn-calificar:hover { background: var(--red); }
-    .rating-msg {
-      font-size: 0.8rem; color: var(--red); font-weight: 600;
-      min-height: 20px; margin-top: 8px;
-    }
+    .btn:hover { transform: translateY(-1px); }
+    .msg { min-height: 1.4em; margin-top: 10px; font-size: .88rem; color: var(--muted); }
 
-    /* Reseña del cliente */
-    .review-box {
-      background: var(--gray-light);
-      border: 1px solid var(--gray-mid);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex; align-items: flex-start; gap: 14px;
-    }
-    .review-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--blue); color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .review-content p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
-    .review-content strong { display: block; font-family: 'Poppins', sans-serif; font-size: 0.85rem; margin-bottom: 3px; }
+    /* Dato curioso */
+    .fact { display: flex; gap: 14px; align-items: flex-start; }
+    .fact img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+    .fact strong { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 2px; }
+    .fact p { font-size: .9rem; color: var(--muted); }
 
-    /* Gráfica donut animada */
-    .chart-box {
-      background: var(--gray-light);
-      border: 1px solid var(--gray-mid);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .chart-inner {
-      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-    }
-    .donut-wrap {
-      position: relative; width: 110px; height: 110px; flex-shrink: 0;
-    }
-    .donut-svg { width: 110px; height: 110px; transform: rotate(-90deg); }
-    .donut-bg { fill: none; stroke: var(--gray-mid); stroke-width: 14; }
-    .donut-fill {
-      fill: none; stroke: var(--blue); stroke-width: 14;
-      stroke-linecap: round;
-      stroke-dasharray: 283;
-      stroke-dashoffset: 283;
-      transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);
-    }
-    .donut-fill.green { stroke: #2e7d32; }
-    .donut-fill.gold  { stroke: var(--gold); }
-    .donut-label {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800; font-size: 1.1rem; color: var(--text);
-      pointer-events: none;
-    }
-    .chart-legend { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .legend-item { display: flex; align-items: center; gap: 8px; }
-    .legend-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-    .legend-dot.blue  { background: var(--blue); }
-    .legend-dot.green { background: #2e7d32; }
-    .legend-dot.gold  { background: var(--gold); }
-    .legend-text { font-size: 0.78rem; color: var(--text-muted); }
-    .legend-text strong { color: var(--text); font-weight: 600; }
-    .legend-pct {
-      margin-left: auto;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem; font-weight: 700; color: var(--blue);
-    }
+    /* Gráfica */
+    .chart { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .donut { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .donut circle { fill: none; stroke-width: 11; }
+    .donut .bg { stroke: var(--line); }
+    .donut .fill { stroke: var(--good); stroke-linecap: round; stroke-dasharray: 282.74; stroke-dashoffset: 282.74; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1); }
+    .donut-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.2rem; }
+    .legend { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 10px; }
+    .legend div { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .legend b { margin-left: auto; font-weight: 600; }
 
-    /* ══════════════════
-       MOBILE LAYOUT
-    ══════════════════ */
-    .mobile-view { display: block; padding: 24px 18px; }
-    .desktop-view { display: none; }     
+    footer { border-top: 1px solid var(--line); padding: 32px 20px; text-align: center; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .88rem; }
+    .footer-links a:hover { color: var(--text); }
+    footer p { font-size: .78rem; color: var(--muted); }
 
-    .mobile-view .carousel-wrap { margin-bottom: 20px; }
-
-    .mobile-view .stars-box { margin-bottom: 16px; }
-    .mobile-view .review-box { margin-bottom: 16px; }
-    .mobile-view .chart-box { margin-bottom: 8px; }
-
-    /* ══════════════════
-       DESKTOP LAYOUT
-    ══════════════════ */
     @media (min-width: 768px) {
-      .hamburger { display: none; }
-      .mobile-view { display: none; }
-      .desktop-view { display: block; }
+      .hamburger, .mobile-menu, .menu-overlay { display: none; }
       .nav-links { display: flex; }
+      header { padding: 0 32px; }
+      .wrap { padding: 0 32px; }
+      .page-head { padding: 72px 0 40px; }
+      .layout { grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
     }
-
-    .desktop-content {
-      max-width: 1100px; margin: 0 auto;
-      padding: 40px 32px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--white);
-      border: 1px solid var(--gray-mid);
-      border-radius: 14px;
-      padding: 24px;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-
-    .panel .carousel-slide { height: 240px; }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--blue); color: var(--white);
-      padding: 32px 24px; text-align: center; margin-top: 20px;
-    }
-    footer .footer-links {
-      display: flex; justify-content: center; gap: 20px;
-      flex-wrap: wrap; margin-bottom: 16px;
-    }
-    footer .footer-links a {
-      color: rgba(255,255,255,0.7); text-decoration: none;
-      font-size: 0.85rem; transition: color 0.2s;
-    }
-    footer .footer-links a:hover { color: var(--white); }
-    footer p { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 24px; left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #1a1a2e; color: white;
-      padding: 10px 22px; border-radius: 30px;
-      font-size: 0.82rem; font-family: 'Poppins', sans-serif; font-weight: 500;
-      z-index: 200; transition: transform 0.35s ease; white-space: nowrap;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .toast.success { background: #2e7d32; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .carousel-track, .donut-fill { transition: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
 
-  <!-- ═══ HEADER ═══ -->
   <header>
-    <a href="nuevitologo.png" class="logo">
-      <img src="nuevitologo.png" alt="Tareas la Lechuza" />
-      <div class="logo-text">
-        Tareas la Lechuza
-        <span><strong>El Emperador de la Aprobacion</strong></span>
-      </div>
+    <a href="index.html" class="logo">
+      <img src="nuevitologo.png" alt="" />
+      <div class="logo-text">Tareas la Lechuza<small>El Emperador de la Aprobación</small></div>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
-      <a href="calificacion.html" class="active">Calificación</a>
+      <a href="calificacion.html" aria-current="page">Calificación</a>
     </nav>
-    <button class="hamburger" id="hamburger" aria-label="Menú">
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
   <div class="menu-overlay" id="menuOverlay"></div>
-  <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">🏠 Inicio</a>
-    <a href="noticias.html">📰 Noticias</a>
-    <a href="contacto.html">📞 Contacto</a>
-    <a href="calificacion.html" class="active">⭐ Calificación</a>
-    <p style="margin-top:auto;font-size:0.75rem;color:rgba(255,255,255,0.4);text-align:center;">Tareas la Lechuza © 2026</p>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="index.html">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="calificacion.html" aria-current="page">Calificación</a>
+    <p class="menu-footer">Tareas la Lechuza © 2027</p>
   </nav>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- ═══ MAIN ═══ -->
   <main>
-
-    <!-- ══ MOBILE ══ -->
-    <div class="mobile-view">
-
-      <!-- Carrusel referencias -->
-      <p class="section-label">📸 Referencias de clientes</p>
-      <div class="carousel-wrap" id="mCarousel">
-        <div class="carousel-track" id="mTrack">
-          <div class="carousel-slide"><img src="REF1.png" alt="Referencia 1" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF2.png" alt="Referencia 2" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF3.png" alt="Referencia 3" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF4.png" alt="Referencia 4" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF5.png" alt="Referencia 5" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF6.png" alt="Referencia 6" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF7.png" alt="Referencia 10" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF8.png" alt="Referencia 11" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF9.png" alt="Referencia 12" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF10.png" alt="Referencia 13" /><span class="slide-caption"></span></div>
-          <div class="carousel-slide"><img src="REF11.png" alt="Referencia 14" /><span class="slide-caption"></span></div>
-        </div>
-        <button class="carousel-btn prev" onclick="moveC('m',-1)">‹</button>
-        <button class="carousel-btn next" onclick="moveC('m',1)">›</button>
-      </div>
-      <div class="carousel-dots" id="mDots">
-  <div class="dot active" onclick="goC('m',0)"></div>
-  <div class="dot" onclick="goC('m',1)"></div>
-  <div class="dot" onclick="goC('m',2)"></div>
-  <div class="dot" onclick="goC('m',3)"></div>
-  <div class="dot" onclick="goC('m',4)"></div>
-  <div class="dot" onclick="goC('m',5)"></div>
-  <div class="dot" onclick="goC('m',6)"></div>
-  <div class="dot" onclick="goC('m',7)"></div>
-  <div class="dot" onclick="goC('m',8)"></div>
-  <div class="dot" onclick="goC('m',9)"></div>
-  <div class="dot" onclick="goC('m',10)"></div>
-</div>
-
-      <br/>
-
-      <!-- Estrellas -->
-      <p class="section-label">⭐ Califica el servicio</p>
-      <div class="stars-box">
-        <div class="stars-row" id="mStars">
-          <span class="star" data-v="1">★</span>
-          <span class="star" data-v="2">★</span>
-          <span class="star" data-v="3">★</span>
-          <span class="star" data-v="4">★</span>
-          <span class="star" data-v="5">★</span>
-        </div>
-        <p class="stars-cta">Toca las estrellas para calificar</p>
-        <button class="btn-calificar" onclick="submitRating('m')">Enviar calificación</button>
-        <p class="rating-msg" id="mRatingMsg"></p>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Calificación</h1>
+        <p>Lo que dicen nuestros clientes y cómo calificas tú el servicio.</p>
       </div>
 
-      <br/>
+      <div class="layout">
 
-      <!-- DATOS CURIOSOS MOVILE -->
-      <p class="section-label">💬 dato curioso (un dato curioso al mes)</p>
-      <div class="review-box">
-        <div class="review-avatar" ><img class="review-avatar" src="nuevitologo.png" alt="Logo"></div>
-        <div class="review-content">
-          <strong>2025</strong>
-          <h5>Tareas La lechuza tuvo un cambio blasfemo, cambiando el nombre por "Lechuga" solo por una chica que tuvo influencia en el negocio.
-            y para seguir con el negocio, se cambio el nombre gracias a amistades de Rusia que estaban aprendiendo español.
-          </h5>
+        <div class="col">
+          <section>
+            <h2>Referencias de clientes</h2>
+            <div class="carousel" id="carousel">
+              <div class="track" id="track">
+                <!-- PARA AGREGAR UNA REFERENCIA: copia un bloque "slide" y cambia el archivo. Los puntos y el conteo se actualizan solos. -->
+                <div class="slide"><img src="REF1.png" alt="Referencia 1" /></div>
+                <div class="slide"><img src="REF2.png" alt="Referencia 2" /></div>
+                <div class="slide"><img src="REF3.png" alt="Referencia 3" /></div>
+                <div class="slide"><img src="REF4.png" alt="Referencia 4" /></div>
+                <div class="slide"><img src="REF5.png" alt="Referencia 5" /></div>
+                <div class="slide"><img src="REF6.png" alt="Referencia 6" /></div>
+                <div class="slide"><img src="REF7.png" alt="Referencia 7" /></div>
+                <div class="slide"><img src="REF8.png" alt="Referencia 8" /></div>
+                <div class="slide"><img src="REF9.png" alt="Referencia 9" /></div>
+                <div class="slide"><img src="REF10.png" alt="Referencia 10" /></div>
+                <div class="slide"><img src="REF11.png" alt="Referencia 11" /></div>
+              </div>
+              <button class="c-btn prev" id="prev" aria-label="Referencia anterior">‹</button>
+              <button class="c-btn next" id="next" aria-label="Referencia siguiente">›</button>
+            </div>
+            <div class="dots" id="dots"></div>
+            <a class="more" href="https://reflechuzatareasdelemperador.netlify.app" target="_blank" rel="noopener">Ver más referencias</a>
+          </section>
         </div>
-      </div>
 
-      <br/>
-
-      <!-- Gráfica -->
-      <p class="section-label">📊 Satisfacción general</p>
-      <div class="chart-box">
-        <div class="chart-inner">
-          <div class="donut-wrap">
-            <svg class="donut-svg" viewBox="0 0 100 100">
-              <circle class="donut-bg" cx="50" cy="50" r="45"/>
-              <circle class="donut-fill green" cx="50" cy="50" r="45" id="donutFill"/>
-            </svg>
-            <span class="donut-label" id="donutLabel">0%</span>
-          </div>
-          <div class="chart-legend" id="chartLegend">
-            <div class="legend-item">
-              <div class="legend-dot green"></div>
-              <span class="legend-text"><strong>Les gustó</strong></span>
-              <span class="legend-pct" id="pctBueno">0%</span>
+        <div class="col">
+          <section>
+            <h2>Califica el servicio</h2>
+            <div class="card">
+              <div class="stars" id="stars" role="group" aria-label="Calificación de 1 a 5 estrellas">
+                <button class="star" data-v="1" aria-label="1 estrella">★</button>
+                <button class="star" data-v="2" aria-label="2 estrellas">★</button>
+                <button class="star" data-v="3" aria-label="3 estrellas">★</button>
+                <button class="star" data-v="4" aria-label="4 estrellas">★</button>
+                <button class="star" data-v="5" aria-label="5 estrellas">★</button>
+              </div>
+              <p class="hint">Toca las estrellas para calificar.</p>
+              <button class="btn" id="send">Enviar calificación</button>
+              <p class="msg" id="ratingMsg" role="status" aria-live="polite"></p>
             </div>
-            <div class="legend-item">
-              <div class="legend-dot gold"></div>
-              <span class="legend-text"><strong>Regular</strong></span>
-              <span class="legend-pct" id="pctRegular">0%</span>
+          </section>
+
+          <section>
+            <h2>Datos curiosos</h2>
+            <div class="card fact">
+              <img src="nuevitologo.png" alt="" />
+              <div>
+                <strong>2026</strong>
+                <p>Abril fue un mes que que recibi muchisimos clientes de varias universidades que me SOBRESATURE pero logrando sacar a todos a flote</p>
+              </div>
             </div>
-            <div class="legend-item">
-              <div class="legend-dot blue"></div>
-              <span class="legend-text"><strong>No les gustó</strong></span>
-              <span class="legend-pct" id="pctMalo">0%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-<p><strong>Puedes ver las referencias aqui en este Link:<a href="https://reflechuzatareasdelemperador.netlify.app" target="_blank">
-  Referencias
-</a>
- </strong></p>
-    </div><!-- /mobile -->
+          </section>
 
-
-    <!-- ══ DESKTOP ══ -->
-    <div class="desktop-view">
-      <div class="desktop-content">
-
-        <!-- Panel izquierdo: carrusel -->
-        <div class="panel">
-          <p class="section-label">📸 Referencias de clientes</p>
-          <div class="carousel-wrap" id="dCarousel">
-            <div class="carousel-track" id="dTrack">
-              <div class="carousel-slide"><img src="REF1.png" alt="Referencia 1" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF2.png" alt="Referencia 2" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF3.png" alt="Referencia 3" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF4.png" alt="Referencia 4" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF5.png" alt="Referencia 5" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF6.png" alt="Referencia 6" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF7.png" alt="Referencia 7" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF8.png" alt="Referencia 8" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF9.png" alt="Referencia 9" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF10.png" alt="Referencia 10" /><span class="slide-caption"></span></div>
-              <div class="carousel-slide"><img src="REF11.png" alt="Referencia 11" /><span class="slide-caption"></span></div>
-            </div>
-            <button class="carousel-btn prev" onclick="moveC('d',-1)">‹</button>
-            <button class="carousel-btn next" onclick="moveC('d',1)">›</button>
-          </div>
-          <div class="carousel-dots" id="dDots">
-            <div class="dot active" onclick="goC('d',0)"></div>
-            <div class="dot" onclick="goC('d',1)"></div>
-            <div class="dot" onclick="goC('d',2)"></div>
-            <div class="dot" onclick="goC('d',3)"></div>
-            <div class="dot" onclick="goC('d',4)"></div>
-            <div class="dot" onclick="goC('d',5)"></div>
-            <div class="dot" onclick="goC('d',6)"></div>
-            <div class="dot" onclick="goC('d',7)"></div>
-            <div class="dot" onclick="goC('d',8)"></div>
-            <div class="dot" onclick="goC('d',9)"></div>
-            <div class="dot" onclick="goC('d',10)"></div>
-          </div>
-        </div>
-      </div>
-
-
-        <!-- Panel derecho: estrellas + reseña + gráfica -->
-        <div class="panel">
-
-          <!-- Estrellas -->
-          <p class="section-label">⭐ Califica el servicio</p>
-          <div class="stars-box">
-            <div class="stars-row" id="dStars">
-              <span class="star" data-v="1">★</span>
-              <span class="star" data-v="2">★</span>
-              <span class="star" data-v="3">★</span>
-              <span class="star" data-v="4">★</span>
-              <span class="star" data-v="5">★</span>
-            </div>
-            <p class="stars-cta">Haz clic en las estrellas para calificar</p>
-            <button class="btn-calificar" onclick="submitRating('d')">Enviar calificación</button>
-            <p class="rating-msg" id="dRatingMsg"></p>
-          </div>
-
-          <!-- DATOS CURIOSOS PC VERSION -->
-          <p class="section-label">Dato curioso (un dato curioso al mes)</p>
-          <div class="review-box">
-            <div class="review-avatar" ><img class="review-avatar" src="nuevitologo.png"></div>
-            <div class="review-content">
-              <strong>2025</strong>
-              <h5 >Tareas La lechuza tuvo un cambio blasfemo, cambiando el nombre por "Lechuga" solo por una chica que tuvo influencia en el negocio.
-            y para seguir con el negocio, se cambio el nombre gracias a amistades de Rusia que estaban aprendiendo español.</h5>
-            </div>
-          </div>
-
-          <!-- Gráfica -->
-          <p class="section-label">📊 Satisfacción general</p>
-          <div class="chart-box">
-            <div class="chart-inner">
-              <div class="donut-wrap">
-                <svg class="donut-svg" viewBox="0 0 100 100">
-                  <circle class="donut-bg" cx="50" cy="50" r="45"/>
-                  <circle class="donut-fill green" cx="50" cy="50" r="45" id="donutFillD"/>
+          <section>
+            <h2>Satisfacción general</h2>
+            <div class="card chart">
+              <div class="donut">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="bg" cx="50" cy="50" r="45" />
+                  <circle class="fill" cx="50" cy="50" r="45" id="donutFill" />
                 </svg>
-                <span class="donut-label" id="donutLabelD">0%</span>
+                <span class="donut-label" id="donutLabel">0%</span>
               </div>
-              <div class="chart-legend">
-                <div class="legend-item">
-                  <div class="legend-dot green"></div>
-                  <span class="legend-text"><strong>Les gustó</strong></span>
-                  <span class="legend-pct" id="pctBuenoD">0%</span>
-                </div>
-                <div class="legend-item">
-                  <div class="legend-dot gold"></div>
-                  <span class="legend-text"><strong>Regular</strong></span>
-                  <span class="legend-pct" id="pctRegularD">0%</span>
-                </div>
-                <div class="legend-item">
-                  <div class="legend-dot blue"></div>
-                  <span class="legend-text"><strong>No les gustó</strong></span>
-                  <span class="legend-pct" id="pctMaloD">0%</span>
-                </div>
+              <div class="legend">
+                <div><i style="background:var(--good)"></i>Les gustó<b id="pctBueno">81%</b></div>
+                <div><i style="background:var(--mid)"></i>Regular<b id="pctRegular">15%</b></div>
+                <div><i style="background:var(--accent)"></i>No les gustó<b id="pctMalo">4%</b></div>
               </div>
             </div>
-          </div>
+          </section>
+        </div>
 
-        </div><!-- /panel derecho -->
-<p><strong>Puedes ver las referencias aqui en este Link:<a href="https://reflechuzatareasdelemperador.netlify.app" target="_blank">
-  Referencias
-</a>
- </strong></p>
       </div>
-    </div><!-- /desktop -->
-
+    </div>
   </main>
 
-  <!-- ═══ FOOTER ═══ -->
   <footer>
-    
     <div class="footer-links">
-      <a href="inicio.html">Inicio</a>
+      <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
       <a href="calificacion.html">Calificación</a>
     </div>
-    <p>© 2026 Tareas la Lechuza · Apoyo académico universitario</p>
+    <p>© 2027 Tareas la Lechuza · Apoyo académico universitario</p>
   </footer>
 
   <script>
-    // ─── Hamburger ───
+    // Menú móvil
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const menuOverlay = document.getElementById('menuOverlay');
     function toggleMenu() {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-      menuOverlay.classList.toggle('open');
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      menuOverlay.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
     }
     hamburger.addEventListener('click', toggleMenu);
     menuOverlay.addEventListener('click', toggleMenu);
@@ -585,141 +295,90 @@
       if (mobileMenu.classList.contains('open')) toggleMenu();
     }));
 
-    // ─── Toast ───
-    function showToast(msg, type = 'success') {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = 'toast ' + type;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3000);
+    // Carrusel: cuenta las imágenes y crea los puntos automáticamente
+    const track = document.getElementById('track');
+    const dotsBox = document.getElementById('dots');
+    const total = track.children.length;
+    let current = 0, timer;
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Ir a la referencia ' + (i + 1));
+      d.addEventListener('click', () => { go(i); restart(); });
+      dotsBox.appendChild(d);
     }
-
-    // ─── Carrusel ───
-    const carousels = { m: { cur: 0, total: 11 }, d: { cur: 0, total: 11 } };
-    function moveC(id, dir) {
-      const c = carousels[id];
-      c.cur = (c.cur + dir + c.total) % c.total;
-      updateC(id);
+    function go(i) {
+      current = (i + total) % total;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      dotsBox.querySelectorAll('.dot').forEach((d, n) => d.classList.toggle('active', n === current));
     }
-    function goC(id, i) { carousels[id].cur = i; updateC(id); }
-    function updateC(id) {
-      const c = carousels[id];
-      document.getElementById(id + 'Track').style.transform = `translateX(-${c.cur * 100}%)`;
-      document.getElementById(id + 'Dots').querySelectorAll('.dot')
-        .forEach((d, i) => d.classList.toggle('active', i === c.cur));
+    function restart() {
+      clearInterval(timer);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(current + 1), 5000);
     }
-    setInterval(() => moveC('m', 1), 4000);
-    setInterval(() => moveC('d', 1), 4200);
+    document.getElementById('prev').addEventListener('click', () => { go(current - 1); restart(); });
+    document.getElementById('next').addEventListener('click', () => { go(current + 1); restart(); });
+    const car = document.getElementById('carousel');
+    car.addEventListener('mouseenter', () => clearInterval(timer));
+    car.addEventListener('mouseleave', restart);
+    restart();
 
     // ─── Estrellas ───
-    // Datos de calificaciones: {1:0, 2:0, 3:0, 4:0, 5:0}
-    let ratings = JSON.parse(localStorage.getItem('lechuza_ratings') || '{"1":0,"2":0,"3":0,"4":0,"5":0}');
-    let selectedRating = { m: 0, d: 0 };
+    // Mismo formato y misma clave que antes, así no se pierden las calificaciones guardadas
+    const KEY = 'lechuza_ratings';
+    let ratings = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    try { ratings = Object.assign(ratings, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    let selected = 0;
 
-    function initStars(prefix) {
-      const container = document.getElementById(prefix + 'Stars');
-      container.querySelectorAll('.star').forEach(star => {
-        star.addEventListener('mouseenter', () => highlightStars(prefix, +star.dataset.v));
-        star.addEventListener('mouseleave', () => highlightStars(prefix, selectedRating[prefix]));
-        star.addEventListener('click', () => {
-          selectedRating[prefix] = +star.dataset.v;
-          highlightStars(prefix, selectedRating[prefix]);
-        });
-      });
-    }
+    const stars = document.querySelectorAll('#stars .star');
+    const ratingMsg = document.getElementById('ratingMsg');
+    function light(val) { stars.forEach(s => s.classList.toggle('lit', +s.dataset.v <= val)); }
+    stars.forEach(s => {
+      s.addEventListener('mouseenter', () => light(+s.dataset.v));
+      s.addEventListener('mouseleave', () => light(selected));
+      s.addEventListener('focus', () => light(+s.dataset.v));
+      s.addEventListener('blur', () => light(selected));
+      s.addEventListener('click', () => { selected = +s.dataset.v; light(selected); ratingMsg.textContent = ''; });
+    });
 
-    function highlightStars(prefix, val) {
-      document.getElementById(prefix + 'Stars').querySelectorAll('.star')
-        .forEach(s => s.classList.toggle('lit', +s.dataset.v <= val));
-    }
-
-    function submitRating(prefix) {
-      const val = selectedRating[prefix];
-      if (!val) {
-        document.getElementById(prefix + 'RatingMsg').textContent = 'Selecciona una calificación primero.';
-        return;
-      }
-      ratings[val] = (ratings[val] || 0) + 1;
-      localStorage.setItem('lechuza_ratings', JSON.stringify(ratings));
-      document.getElementById(prefix + 'RatingMsg').textContent = '¡Gracias por tu calificación!';
-      selectedRating[prefix] = 0;
-      highlightStars(prefix, 0);
+    document.getElementById('send').addEventListener('click', () => {
+      if (!selected) { ratingMsg.textContent = 'Selecciona una calificación primero.'; return; }
+      ratings[selected] = (ratings[selected] || 0) + 1;
+      try { localStorage.setItem(KEY, JSON.stringify(ratings)); } catch (e) {}
+      ratingMsg.textContent = '¡Gracias por tu calificación!';
+      selected = 0; light(0);
       updateChart();
-      showToast('⭐ Calificación enviada. ¡Gracias!', 'success');
-    }
+    });
 
-    initStars('m');
-    initStars('d');
-
-    // ─── Gráfica donut animada ───
-    // Circunferencia del círculo r=45: 2*PI*45 ≈ 282.74
+    // ─── Gráfica de dona ───
     const CIRC = 282.74;
+    const shown = { bueno: 0, regular: 0, malo: 0 };
+
+    function countTo(el, key, target) {
+      const from = shown[key];
+      const start = performance.now(), dur = 900;
+      function tick(now) {
+        const t = Math.min((now - start) / dur, 1);
+        el.textContent = Math.round(from + (target - from) * t) + '%';
+        if (t < 1) requestAnimationFrame(tick); else shown[key] = target;
+      }
+      requestAnimationFrame(tick);
+    }
 
     function updateChart() {
-      const total = Object.values(ratings).reduce((a, b) => a + b, 0);
-      if (total === 0) return;
+      const sum = Object.values(ratings).reduce((a, b) => a + b, 0);
+      if (sum === 0) return;
+      // Les gustó = 4 y 5 estrellas · Regular = 3 · No les gustó = 1 y 2
+      const pBueno   = Math.round(((ratings[4] + ratings[5]) / sum) * 100);
+      const pRegular = Math.round((ratings[3] / sum) * 100);
+      const pMalo    = Math.round(((ratings[1] + ratings[2]) / sum) * 100);
 
-      // Bueno = 4 y 5 estrellas, Regular = 3, Malo = 1 y 2
-      const bueno   = (ratings[4] || 0) + (ratings[5] || 0);
-      const regular = ratings[3] || 0;
-      const malo    = (ratings[1] || 0) + (ratings[2] || 0);
-
-      const pBueno   = Math.round((bueno / total) * 100);
-      const pRegular = Math.round((regular / total) * 100);
-      const pMalo    = Math.round((malo / total) * 100);
-
-      // Animar donut (mostramos % de "les gustó" como principal)
-      animateDonut('donutFill',  'donutLabel',  pBueno);
-      animateDonut('donutFillD', 'donutLabelD', pBueno);
-
-      // Actualizar leyenda móvil
-      animatePct('pctBueno',   pBueno);
-      animatePct('pctRegular', pRegular);
-      animatePct('pctMalo',    pMalo);
-
-      // Actualizar leyenda desktop
-      animatePct('pctBuenoD',   pBueno);
-      animatePct('pctRegularD', pRegular);
-      animatePct('pctMaloD',    pMalo);
+      document.getElementById('donutFill').style.strokeDashoffset = CIRC - (CIRC * pBueno / 100);
+      countTo(document.getElementById('donutLabel'), 'bueno', pBueno);
+      countTo(document.getElementById('pctBueno'), 'bueno', pBueno);
+      countTo(document.getElementById('pctRegular'), 'regular', pRegular);
+      countTo(document.getElementById('pctMalo'), 'malo', pMalo);
     }
-
-    function animateDonut(fillId, labelId, targetPct) {
-      const fill  = document.getElementById(fillId);
-      const label = document.getElementById(labelId);
-      const targetOffset = CIRC - (CIRC * targetPct / 100);
-
-      // Leer valor actual desde el label
-      let current = parseInt(label.textContent) || 0;
-      const step = (targetPct - current) / 40;
-      let frame = 0;
-
-      fill.style.strokeDashoffset = targetOffset;
-
-      const interval = setInterval(() => {
-        current += step;
-        frame++;
-        label.textContent = Math.round(current) + '%';
-        if (frame >= 40) {
-          label.textContent = targetPct + '%';
-          clearInterval(interval);
-        }
-      }, 35);
-    }
-
-    function animatePct(id, target) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      let cur = parseInt(el.textContent) || 0;
-      const step = (target - cur) / 30;
-      let frame = 0;
-      const interval = setInterval(() => {
-        cur += step; frame++;
-        el.textContent = Math.round(cur) + '%';
-        if (frame >= 30) { el.textContent = target + '%'; clearInterval(interval); }
-      }, 30);
-    }
-
-    // Cargar datos al iniciar
     updateChart();
   </script>
 </body>
